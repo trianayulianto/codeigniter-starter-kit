@@ -13,7 +13,7 @@ if (! function_exists('auth')) {
      * @param string|null $guard
      * @return AuthFactoryInterface|AuthenticationBasicInterface|AuthenticationInterface
      */
-    function auth($guard = null)
+    function auth(?string $guard = null)
     {
         if (is_null($guard)) {
             return Services::getSharedInstance('auth');
@@ -31,7 +31,7 @@ if (! function_exists('user_id')) {
      * @param string|null $guard
      * @return string|int|null
      */
-    function user_id($guard = null)
+    function user_id(?string $guard = null)
     {
         return auth($guard)->id();
     }
@@ -45,7 +45,7 @@ if (! function_exists('with')) {
      * @param  callable|null  $callback
      * @return mixed
      */
-    function with($value, callable $callback = null)
+    function with($value, ?callable $callback = null)
     {
         return is_null($callback) ? $value : $callback($value);
     }
@@ -61,7 +61,7 @@ if (! function_exists('tap')) {
      * @param  (callable(TValue): mixed)|null  $callback
      * @return ($callback is null ? \Fluent\Auth\Support\HigherOrderTapProxy : TValue)
      */
-    function tap($value, $callback = null)
+    function tap($value, ?callable $callback = null)
     {
         if (is_null($callback)) {
             return new HigherOrderTapProxy($value);
