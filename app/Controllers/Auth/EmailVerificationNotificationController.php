@@ -28,8 +28,10 @@ class EmailVerificationNotificationController extends BaseController
             'email' => $user->email,
         ]);
 
-        return $status === PasswordBrokerInterface::VERIFY_LINK_SENT
-            ? redirect()->back()->with('message', lang($status))
-            : redirect()->back()->with('error', lang($status));
+        if ($status === PasswordBrokerInterface::VERIFY_LINK_SENT) {
+            return redirect()->back()->with('status', lang($status));
+        }
+
+        return redirect()->back()->with('error', lang($status));
     }
 }

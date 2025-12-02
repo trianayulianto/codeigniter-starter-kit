@@ -61,9 +61,11 @@ class NewPasswordController extends BaseController
         // If the password was successfully reset, we will redirect the user back to
         // the application's home authenticated view. If there is an error we can
         // redirect them back to where they came from with their error message.
-        return $status === PasswordBrokerInterface::PASSWORD_RESET
-            ? redirect()->route('login')->with('message', lang($status))
-            : redirect()->back()->withInput()->with('error', lang($status));
+        if ($status === PasswordBrokerInterface::PASSWORD_RESET) {
+            return redirect()->route('login')->with('status', lang($status));
+        }
+
+        return redirect()->back()->with('error', lang($status));
     }
 
     /**

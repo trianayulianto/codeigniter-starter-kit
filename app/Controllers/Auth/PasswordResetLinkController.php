@@ -31,7 +31,7 @@ class PasswordResetLinkController extends BaseController
         $request = (object) $this->request->getJSON();
 
         if (! $this->validate(['email' => 'required|valid_email'])) {
-            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+            return redirect()->back()->withInput();
         }
 
         // We will send the password reset link to this user. Once we have attempted
@@ -41,8 +41,10 @@ class PasswordResetLinkController extends BaseController
             'email' => $request->email,
         ]);
 
-        return $status === PasswordBrokerInterface::RESET_LINK_SENT
-            ? redirect()->back()->with('message', lang($status))
-            : redirect()->back()->withInput()->with('error', lang($status));
+        if ($status === PasswordBrokerInterface::RESET_LINK_SENT) {
+            return redirect()->back()->with('status', lang($status));
+        }
+
+        return redirect()->back()->with('error', lang($status));
     }
 }
