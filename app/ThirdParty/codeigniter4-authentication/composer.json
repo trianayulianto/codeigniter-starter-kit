@@ -1,0 +1,53 @@
+{
+    "name": "agungsugiarto/codeigniter4-authentication",
+    "description": "Provides an API for authentication and includes concrete authentication adapters for common use case scenarios",
+    "keywords": [
+        "codeigniter4",
+        "authentication",
+        "auth"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Agung Sugiarto",
+            "email": "me.agungsugiarto@gmail.com",
+            "homepage": "https://agungsugiarto.github.io",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "codeigniter4/framework": "^4.1",
+        "php": "^7.3 || ^8.0",
+        "tightenco/collect": "^8.83"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.13",
+        "phpunit/phpunit": "^9.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fluent\\Auth\\": "src/"
+        },
+        "files": [
+            "src/Helpers/auth_helper.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fluent\\Auth\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "3.x-dev"
+        }
+    },
+    "provide": {
+        "codeigniter4/authentication-implementation": "1.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "phpunit"
+    }
+}
