@@ -18,7 +18,7 @@
     "require": {
         "codeigniter4/framework": "^4.1",
         "php": "^7.3 || ^8.0",
-        "tightenco/collect": "^8.83"
+        "illuminate/collections": "^12.40"
     },
     "require-dev": {
         "fakerphp/faker": "^1.13",

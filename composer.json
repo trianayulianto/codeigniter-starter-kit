@@ -13,7 +13,7 @@
         "php": "^8.2",
         "bacon/bacon-qr-code": "^3.0",
         "codeigniter4/framework": "^4.3",
-        "illuminate/collections": "^12.34",
+        "illuminate/collections": "^12.40",
         "pragmarx/google2fa": "^9.0",
         "trianayulianto/vite-codeigniter-4": "^0.1.0"
     },

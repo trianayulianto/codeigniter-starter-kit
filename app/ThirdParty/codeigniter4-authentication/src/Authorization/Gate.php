@@ -12,8 +12,8 @@ use Fluent\Auth\Helpers\Str;
 use ReflectionClass;
 use ReflectionFunction;
 use InvalidArgumentException;
-use Tightenco\Collect\Support\Arr;
-use Tightenco\Collect\Support\Collection;
+use Illumnunate\Support\Arr;
+use Illumnunate\Support\Collection;
 
 class Gate implements GateInterface
 {

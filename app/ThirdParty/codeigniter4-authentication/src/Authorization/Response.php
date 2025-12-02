@@ -3,7 +3,7 @@
 namespace Fluent\Auth\Authorization;
 
 use Fluent\Auth\Exceptions\AuthorizationException;
-use Tightenco\Collect\Contracts\Support\Arrayable;
+use Illuminate\Contracts\Support\Arrayable;
 
 class Response implements Arrayable
 {
