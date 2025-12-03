@@ -1,14 +1,23 @@
 // Components
+import AlertMessage from '@/components/alert-message';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import AuthLayout from '@/layouts/auth-layout';
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, router } from '@inertiajs/react';
 
 const send = () => '/email/verification-notification';
 const logout = () => '/logout';
 
 export default function VerifyEmail({ status }: { status?: string }) {
+    const cleanup = useMobileNavigation();
+
+    const handleLogout = () => {
+        cleanup();
+        router.flushAll();
+    };
+
     return (
         <AuthLayout
             title="Verify email"
@@ -16,12 +25,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
         >
             <Head title="Email verification" />
 
-            {status === 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    A new verification link has been sent to the email address
-                    you provided during registration.
-                </div>
-            )}
+            {status && <AlertMessage message={status} />}
 
             <Form
                 action={send()}
@@ -37,7 +41,11 @@ export default function VerifyEmail({ status }: { status?: string }) {
 
                         <TextLink
                             href={logout()}
-                            className="mx-auto block text-sm"
+                            className="mx-auto block text-sm cursor-pointer"
+                            as="button"
+                            method='post'
+                            onClick={handleLogout}
+                            data-test="logout-button"
                         >
                             Log out
                         </TextLink>

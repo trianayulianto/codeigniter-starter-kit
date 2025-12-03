@@ -18,6 +18,6 @@ class EmailVerificationPromptController extends BaseController
     {
         return auth()->user()->hasVerifiedEmail()
             ? redirect()->to(session('intended') ?? config('Auth')->home)
-            : Inertia::render('auth/verify-email');
+            : Inertia::render('auth/verify-email', ['status' => session('status')]);
     }
 }

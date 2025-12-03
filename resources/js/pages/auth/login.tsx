@@ -1,3 +1,4 @@
+import AlertMessage from '@/components/alert-message';
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,8 @@ export default function Login({
             description="Enter your email and password below to log in"
         >
             <Head title="Log in" />
+
+            {status && <AlertMessage message={status} />}
 
             <Form
                 action={login()}
@@ -111,12 +114,6 @@ export default function Login({
                     </>
                 )}
             </Form>
-
-            {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    {status}
-                </div>
-            )}
         </AuthLayout>
     );
 }

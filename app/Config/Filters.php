@@ -43,7 +43,7 @@ class Filters extends BaseFilters
         ],
         'guest' => \Fluent\Auth\Filters\RedirectAuthenticatedFilter::class,
         'throttle' => \App\Filters\ThrottleFilter::class,
-        'verified' => \Fluent\Auth\Filters\EmailVerifiedFilter::class,
+        'verified' => \App\Filters\EmailVerifiedFilter::class,
         'inertia' => \App\Filters\HandleInertiaRequests::class,
         'appearance' => \App\Filters\HandleAppearance::class,
     ];

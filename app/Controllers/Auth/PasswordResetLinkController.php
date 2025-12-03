@@ -18,7 +18,7 @@ class PasswordResetLinkController extends BaseController
      */
     public function new()
     {
-        return Inertia::render('auth/forgot-password');
+        return Inertia::render('auth/forgot-password', ['status' => session('status')]);
     }
 
     /**

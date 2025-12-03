@@ -1,6 +1,5 @@
 import AlertFlash from '@/components/alert-flash';
 import InputError from '@/components/input-error';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -13,7 +12,6 @@ import AuthLayout from '@/layouts/auth-layout';
 import { SharedData } from '@/types';
 import { Form, Head, usePage } from '@inertiajs/react';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
-import { AlertCircleIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 const store = () => '/two-factor-challenge';
