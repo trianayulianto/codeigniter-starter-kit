@@ -1,5 +1,6 @@
 import AlertFlash from '@/components/alert-flash';
 import InputError from '@/components/input-error';
+import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -120,15 +121,15 @@ export default function TwoFactorChallenge() {
 
                             <div className="text-center text-sm text-muted-foreground">
                                 <span>or you can </span>
-                                <button
-                                    type="button"
-                                    className="cursor-pointer text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
-                                    onClick={() =>
-                                        toggleRecoveryMode(clearErrors)
-                                    }
+                                <TextLink
+                                    role="button"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        toggleRecoveryMode(clearErrors);
+                                    }}
                                 >
                                     {authConfigContent.toggleText}
-                                </button>
+                                </TextLink>
                             </div>
                         </>
                     )}

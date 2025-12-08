@@ -1,6 +1,8 @@
 import { type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { Button } from '@/components/ui/button';
+import TextLink from '@/components/text-link';
 
 const dashboard = () => '/dashboard';
 const login = () => '/login';
@@ -66,10 +68,10 @@ export default function Welcome() {
                                     </span>
                                     <span>
                                         Read the
-                                        <a
+                                        <TextLink
                                             href="https://codeigniter.com/user_guide"
                                             target="_blank"
-                                            className="ml-1 inline-flex items-center space-x-1 font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]"
+                                            className="ml-0.5 inline-flex items-center font-medium text-[13px]"
                                         >
                                             <span>Documentation</span>
                                             <svg
@@ -86,7 +88,7 @@ export default function Welcome() {
                                                     strokeLinecap="square"
                                                 />
                                             </svg>
-                                        </a>
+                                        </TextLink>
                                     </span>
                                 </li>
                                 <li className="relative flex items-center gap-4 py-2 before:absolute before:top-0 before:bottom-1/2 before:left-[0.4rem] before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A]">
@@ -97,10 +99,10 @@ export default function Welcome() {
                                     </span>
                                     <span>
                                         Watch video tutorials at
-                                        <a
+                                        <TextLink
                                             href="https://www.youtube.com/results?search_query=codeigniter"
                                             target="_blank"
-                                            className="ml-1 inline-flex items-center space-x-1 font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]"
+                                            className="ml-0 inline-flex items-center font-medium text-[13px]"
                                         >
                                             <span>CodeIgniter YouTube</span>
                                             <svg
@@ -117,7 +119,7 @@ export default function Welcome() {
                                                     strokeLinecap="square"
                                                 />
                                             </svg>
-                                        </a>
+                                        </TextLink>
                                     </span>
                                 </li>
                             </ul>
@@ -126,14 +128,19 @@ export default function Welcome() {
                                     <a
                                         href="https://codeigniter.com"
                                         target="_blank"
-                                        className="inline-block rounded-sm border border-black bg-[#1b1b18] px-5 py-1.5 text-sm leading-normal text-white hover:border-black hover:bg-black dark:border-[#eeeeec] dark:bg-[#eeeeec] dark:text-[#1C1C1A] dark:hover:border-white dark:hover:bg-white"
                                     >
-                                        Get Started
+                                        <Button
+                                            className="w-full cursor-pointer"
+                                            color="orange"
+                                            size="lg"
+                                        >
+                                            Get Started
+                                        </Button>
                                     </a>
                                 </li>
                             </ul>
                         </div>
-                        <div className="relative -mb-px aspect-[335/376] w-full shrink-0 overflow-hidden rounded-t-lg bg-gradient-to-br from-orange-50 to-orange-100 lg:mb-0 lg:-ml-px lg:aspect-auto lg:w-[438px] lg:rounded-t-none lg:rounded-r-lg dark:bg-gradient-to-br dark:from-orange-900 dark:to-orange-950">
+                        <div className="relative -mb-px aspect-[335/376] w-full shrink-0 overflow-hidden rounded-t-lg bg-gradient-to-br from-orange-600 to-orange-800 lg:mb-0 lg:-ml-px lg:aspect-auto lg:w-[438px] lg:rounded-t-none lg:rounded-r-lg dark:bg-gradient-to-br dark:from-orange-900 dark:to-orange-950">
                             <div className="absolute -bottom-20 -right-20 w-[175%] h-[125%] opacity-30">
                                 <AppLogoIcon className="w-full h-full text-white" />
                             </div>

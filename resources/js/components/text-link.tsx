@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 import { ComponentProps } from 'react';
+import { Button } from './ui/button';
 
 type LinkProps = ComponentProps<typeof Link>;
 
@@ -10,14 +11,16 @@ export default function TextLink({
     ...props
 }: LinkProps) {
     return (
-        <Link
+        <Button
             className={cn(
-                'text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500',
+                'h-auto cursor-pointer px-0 py-0 has-[>svg]:px-0',
+                'underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500',
                 className,
             )}
-            {...props}
+            variant="link"
+            asChild={true}
         >
-            {children}
-        </Link>
+            <Link {...props}>{children}</Link>
+        </Button>
     );
 }
