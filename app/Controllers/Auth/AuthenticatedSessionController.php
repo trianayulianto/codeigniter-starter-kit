@@ -72,32 +72,39 @@ class AuthenticatedSessionController extends BaseController
 
         // Validate this credentials request.
         if (! $this->validate(['email' => 'required|valid_email', 'password' => 'required'])) {
-            return redirect()->back();
-        }
-
-        // Try to login this credentials.
-        if (! Auth::attempt($credentials, $remember)) {
-            // Save throttle state.
-            RateLimiter::hit($this->throttleKey(), static::DECAY_SECOND);
-
-            $this->validator->setError('email', lang('Auth.failed'));
-
             return redirect()->back()->withInput();
         }
 
-        // Clear the throttle key
-        RateLimiter::clear($this->throttleKey());
+        $provider = Auth::getProvider();
 
         /** @var User $user */
-        $user = Auth::getProvider()->findByCredentials($credentials);
+        $user = tap($provider->findByCredentials($credentials), function (User|null $user) use ($provider, $credentials) {
+            if (! $user || ! $provider->validateCredentials($user, $credentials)) {
+                // Save throttle state.
+                RateLimiter::hit($this->throttleKey(), static::DECAY_SECOND);
+
+                $this->validator->setError('email', lang('Auth.failed'));
+
+                return redirect()->back()->withInput();
+            }
+
+            // Clear the throttle key
+            RateLimiter::clear($this->throttleKey());
+
+            return $user;
+        });
+
         if (config('Auth')->twoFactor && $user->hasEnabledTwoFactorAuthentication()) {
             session()->set([
                 'login.id' => $user->id,
-                'login.remember' => $remember
+                'login.remember' => $remember,
             ]);
 
             return redirect()->to('/two-factor-challenge');
         }
+
+        // Login with user
+        Auth::login($user, $remember);
 
         // Finnaly we're success login.
         return redirect(config('Auth')->home);
