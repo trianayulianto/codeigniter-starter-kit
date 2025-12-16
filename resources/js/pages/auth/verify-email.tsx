@@ -41,9 +41,9 @@ export default function VerifyEmail({ status }: { status?: string }) {
 
                         <TextLink
                             href={logout()}
-                            className="mx-auto block text-sm cursor-pointer"
+                            className="mx-auto block cursor-pointer text-sm"
                             as="button"
-                            method='post'
+                            method="post"
                             onClick={handleLogout}
                             data-test="logout-button"
                         >

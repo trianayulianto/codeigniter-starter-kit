@@ -1,8 +1,8 @@
+import AppLogoIcon from '@/components/app-logo-icon';
+import TextLink from '@/components/text-link';
+import { Button } from '@/components/ui/button';
 import { type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
-import AppLogoIcon from '@/components/app-logo-icon';
-import { Button } from '@/components/ui/button';
-import TextLink from '@/components/text-link';
 
 const dashboard = () => '/dashboard';
 const login = () => '/login';
@@ -55,7 +55,8 @@ export default function Welcome() {
                                 Let's get started
                             </h1>
                             <p className="mb-2 text-[#706f6c] dark:text-[#A1A09A]">
-                                CodeIgniter is a powerful PHP framework with a small footprint.
+                                CodeIgniter is a powerful PHP framework with a
+                                small footprint.
                                 <br />
                                 We suggest starting with the following.
                             </p>
@@ -71,7 +72,7 @@ export default function Welcome() {
                                         <TextLink
                                             href="https://codeigniter.com/user_guide"
                                             target="_blank"
-                                            className="ml-0.5 inline-flex items-center font-medium text-[13px]"
+                                            className="ml-0.5 inline-flex items-center text-[13px] font-medium"
                                         >
                                             <span>Documentation</span>
                                             <svg
@@ -102,7 +103,7 @@ export default function Welcome() {
                                         <TextLink
                                             href="https://www.youtube.com/results?search_query=codeigniter"
                                             target="_blank"
-                                            className="ml-0 inline-flex items-center font-medium text-[13px]"
+                                            className="ml-0 inline-flex items-center text-[13px] font-medium"
                                         >
                                             <span>CodeIgniter YouTube</span>
                                             <svg
@@ -141,10 +142,10 @@ export default function Welcome() {
                             </ul>
                         </div>
                         <div className="relative -mb-px aspect-[335/376] w-full shrink-0 overflow-hidden rounded-t-lg bg-gradient-to-br from-orange-600 to-orange-800 lg:mb-0 lg:-ml-px lg:aspect-auto lg:w-[438px] lg:rounded-t-none lg:rounded-r-lg dark:bg-gradient-to-br dark:from-orange-900 dark:to-orange-950">
-                            <div className="absolute -bottom-20 -right-20 w-[175%] h-[125%] opacity-30">
-                                <AppLogoIcon className="w-full h-full text-white" />
+                            <div className="absolute -right-20 -bottom-20 h-[125%] w-[175%] opacity-30">
+                                <AppLogoIcon className="h-full w-full text-white" />
                             </div>
-                            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-orange-200/30 to-transparent dark:from-orange-800/30"></div>
+                            <div className="absolute right-0 bottom-0 left-0 h-32 bg-gradient-to-t from-orange-200/30 to-transparent dark:from-orange-800/30"></div>
                         </div>
                     </main>
                 </div>

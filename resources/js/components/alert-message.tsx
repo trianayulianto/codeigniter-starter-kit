@@ -1,5 +1,5 @@
-import { AlertCircleIcon } from "lucide-react";
-import { Alert, AlertDescription } from "./ui/alert";
+import { AlertCircleIcon } from 'lucide-react';
+import { Alert, AlertDescription } from './ui/alert';
 
 interface AlertMessageProps extends React.ComponentProps<'div'> {
     variant?: 'destructive' | 'default' | null;
@@ -16,5 +16,5 @@ export default function AlertMessage({
             <AlertCircleIcon />
             <AlertDescription>{message}</AlertDescription>
         </Alert>
-    )
+    );
 }

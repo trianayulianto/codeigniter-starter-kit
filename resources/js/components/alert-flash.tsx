@@ -11,7 +11,10 @@ export default function AlertFlash({ flash }: { flash: Flash }) {
                 }
 
                 return (
-                    <Alert key={key} variant={key === 'error' ? 'destructive' : 'default'}>
+                    <Alert
+                        key={key}
+                        variant={key === 'error' ? 'destructive' : 'default'}
+                    >
                         <AlertCircleIcon />
                         <AlertDescription>{value}</AlertDescription>
                     </Alert>
