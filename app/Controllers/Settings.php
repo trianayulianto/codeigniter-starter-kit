@@ -7,6 +7,7 @@ use App\Models\UserModel;
 use CodeIgniter\Database\Exceptions\DataException;
 use Fluent\Auth\Contracts\VerifyEmailInterface;
 use Fluent\Auth\Facades\Auth;
+use Fluent\Auth\Facades\Hash;
 use Inertia\Inertia;
 
 class Settings extends BaseController
@@ -60,7 +61,20 @@ class Settings extends BaseController
 
     public function delete()
     {
+        $validated = $this->validate([
+            'password' => 'required|string|min_length[8]|max_length[255]',
+        ]);
+
+        if (! $validated) {
+            return redirect()->back()->withInput();
+        }
+
         $user = $this->user;
+        $password = $this->request->getVar('password');
+
+        if (Hash::check($password, $user->password)) {
+            return redirect()->back()->with('error', 'Password is incorrect.');
+        }
 
         try {
             $user->delete();

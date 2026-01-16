@@ -2,6 +2,7 @@
 
 namespace App\Entities;
 
+use App\Entities\Traits\HidesAttributes;
 use App\Entities\Traits\TwoFactorAuthenticatable;
 use CodeIgniter\Entity\Entity;
 use Fluent\Auth\Contracts\AuthenticatorInterface;
@@ -22,6 +23,7 @@ class User extends Entity implements AuthenticatorInterface, AuthorizableInterfa
     use AuthorizableTrait;
     use CanResetPasswordTrait;
     use HasAccessTokensTrait;
+    use HidesAttributes;
     use MustVerifyEmailTrait;
     use TwoFactorAuthenticatable;
 
@@ -33,6 +35,22 @@ class User extends Entity implements AuthenticatorInterface, AuthorizableInterfa
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'deleted_at' => 'datetime',
+        'two_factor_confirmed_at' => 'datetime',
+    ];
+
+    /**
+     * Fields that should be hidden from serialization.
+     *
+     * @var array
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
     ];
 
     /**

@@ -23,6 +23,14 @@ $routes->group('settings', function ($routes) {
     $routes->get('appearance', 'Settings::appearance', ['filter' => 'auth']);
 });
 
+$routes->group('users', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'UserController::index');
+    $routes->post('/', 'UserController::store');
+    $routes->get('(:num)', 'UserController::show/$1');
+    $routes->put('(:num)', 'UserController::update/$1');
+    $routes->delete('(:num)', 'UserController::destroy/$1');
+});
+
 $routes->group('user', function($routes) {
     $routes->get('two-factor-qr-code', 'TwoFactor::showQRCode', ['filter' => 'auth']);
     $routes->post('two-factor-authentication', 'TwoFactor::enable', ['filter' => 'auth']);

@@ -35,14 +35,7 @@ class HandleInertiaRequests extends Middleware implements FilterInterface
     {
         return array_merge(parent::share($request), [
             'auth' => [
-                'user' => function () {
-                    $user = Auth::user();
-
-                    unset($user->password);
-                    unset($user->remember_token);
-
-                    return $user;
-                },
+                'user' => fn () => Auth::user(),
             ],
             'flash' => function () {
                 return [
